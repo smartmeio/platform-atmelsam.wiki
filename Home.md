@@ -251,7 +251,7 @@ platform_packages =
 
 l'utente potrá quindi modificare a proprio piacimento i valori su questa base e poi lanciare la build del firmware, da riga di comando o da VSCode stesso selezionando l'ambiente di build.
 
-Ad esempio per effetuare da riga di comando (CLI), la build del firmware solo per la board arancino, dovrá essere lanciato il comando:
+Ad esempio per effetuare da riga di comando (CLI), la build del firmware solo per la board `arancino`, dovrá essere lanciato il comando:
 
 ```
 $ pio run -vvv -d <platformio_work_dir> -e arancino
