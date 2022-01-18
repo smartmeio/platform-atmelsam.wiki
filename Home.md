@@ -51,7 +51,7 @@ dato che usiamo come nostro host/repository artifactory all'indirizzo:
 
 https://download.smartme.io/artifactory
 
-inoltre, `ArancinoOTA` per effettuare la programmazione della MCU tramite interfaccia col tool `ArancinoOTA` grafica bisogna sostituire nella sezione `tool-arancino-ota`:
+inoltre, per effettuare la programmazione della MCU tramite interfaccia col tool `ArancinoOTA` grafica bisogna sostituire nella sezione `tool-arancino-ota`:
 
 ```
 "tool-arancino-ota": {
