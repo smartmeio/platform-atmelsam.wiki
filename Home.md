@@ -1,6 +1,6 @@
 ## Guida all' installazione della piattaforma Atmel SAM per PlatformIO con supporto per le schede Arancino ed Arancino Mignon
 
-### Installazione della piattaforma
+### Installazione del core della piattaforma Arancino SAMD
 
 Dopo avere installato sul proprio sistema operativo l'ambiente di sviluppo PlatformIO tramite la documentazione ufficiale da consultare a questo link (si consiglia di usare VSCode):
 
@@ -29,24 +29,40 @@ $ cd ${HOME}/.platformio/platforms/atmelsam
 
 $ git submodule update --init --recursive
 ```
-oppure scaricare lo zip dei sorgenti dall’interfaccia web di gitlab ed estrarre il contenuto dell’archivio nella cartella `atmelsam`. A questo punto, se si vuole usare il tool ArancinoOTA per la programmazione della MCU tramite interfaccia grafica bisogna sostituire alla riga 290 del file :
+oppure scaricare lo zip dei sorgenti dall’interfaccia web di gitlab ed estrarre il contenuto dell’archivio nella cartella `atmelsam`.
+
+Per installare il core `arduino-like` della piattaforma **Arancino SAMD** bisogna inserire l'url diretto alla tarball nella sezione `framework-arduino-samd-arancino` del file `platform.json`:
 
 ```
-platform.json
+"framework-arduino-samd-arancino": {
+  "type": "framework",
+  "optional": true,
+  "owner": "smartme-io",
+  "version": "~1.3.0"
+ }
 ```
 
-della root dei sorgenti, e nella sezione :
+nel campo `version` che attualmente ha scolpito il valore `1.3.0`:
 
 ```
-"tool-arancino-ota-no-gui": {
+http://download.smartme.io/artifactory/framework-arduino-samd-arancino/1.3.0/framework-arduino-nrf52-arancino-1.3.0.tar.bz2
+```
+dato che usiamo come nostro host/repository artifactory all'indirizzo:
+
+https://download.smartme.io/artifactory
+
+inoltre, `ArancinoOTA` per effettuare la programmazione della MCU tramite interfaccia col tool `ArancinoOTA` grafica bisogna sostituire nella sezione `tool-arancino-ota`:
+
+```
+"tool-arancino-ota": {
   "type": "uploader",
   "optional": true,
   "owner": "smartme-io",
-  "version": "~1.0.2"
- },
+  "version": "~1.0.10"
+ }
 ```
 
-il valore **~1.0.2** con il seguente URL di download in base alla propria piattaforma come elencato nei link riportati qui sotto :
+il valore **~1.0.10** con il seguente URL di download in base alla propria piattaforma come elencato nei link riportati qui sotto :
 
 **Windows**
 
@@ -71,6 +87,23 @@ https://download.smartme.io/artifactory/tool-arancino-ota/1.0.10/tool-arancino-o
 **OSX**
 ```
 https://download.smartme.io/artifactory/tool-arancino-ota/1.0.10 /tool-arancino-ota- darwin_x86_64-1.0.10 .tar.gz
+```
+
+infine, nella sezione `tool-arancino-ota-no-gui`:
+
+```
+"tool-arancino-ota-no-gui": {
+  "type": "uploader",
+  "optional": true,
+  "owner": "smartme-io",
+  "version": "~1.0.2"
+ }
+```
+
+sostituire il valore `~1.0.2` col seguente URL:
+
+```
+http://download.smartme.io/artifactory/tool-arancino-ota-no-gui/1.0.2/tool-arancino-ota-no-gui-1.0.2.tar.gz
 ```
 
 ### Gestione del file di progetto `platformio.ini`
@@ -165,27 +198,17 @@ Se si desidera aggiornare il core della piattaforma Arancino, bisogna sostituire
 
 ```
 "framework-arduino-samd-arancino": {
-      "type": "framework",
-      "optional": true,
-      "owner": "smartme-io",
-      "version": "~1.2.2"
-  }
+  "type": "framework",
+  "optional": true,
+  "owner": "smartme-io",
+  "version": "~1.3.0"
+ }
 ```
 
-nel campo version che attualmente ha scolpito l'URL :
+Puó essere, ad esempio, sostituita con una versione snapshot mettendo il link alla tarball corrispondente, ad esempio :
 
 ```
-http://download.smartme.io/artifactory/framework-arduino-samd-arancino/1.2.2/framework-arduino-samd-arancino-1.2.2.tar.bz2
-```
-
-dato che usiamo come nostro host/repository artifactory all'indirizzo:
-
-https://download.smartme.io/artifactory
-
-Ovviamente puó essere sostituita con una versione snapshot mettendo il link alla tarball corrispondente, ad esempio :
-
-```
-http://download.smartme.io/artifactory/framework-arduino-samd-arancino-snapshot/1.3.0-test.2/framework-arduino-samd-arancino-1.3.0-test.2.tar.bz2
+http://download.smartme.io/artifactory/framework-arduino-samd-arancino-snapshot/1.4.0-test.1/framework-arduino-samd-arancino-1.4.0-test.1.tar.bz2
 ```
 
 Va da sé che le stesse istruzioni si applicano pure per lo strumento di upload tool-arancino-ota-no-gui :
