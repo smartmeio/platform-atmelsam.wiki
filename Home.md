@@ -23,7 +23,7 @@ Windows `%HOMEPATH%\.platformio` (ad es. C:\Users\myuser\.platformio)
 creare la sotto-cartella `platforms` e clonare al suo interno il codice sorgente con questo comando :
 
 ```
-$ git clone https://git.smartme.io/smartme.io/arancino/ide/platform-atmelsam.git -b 7.0.0-arancino atmelsam
+$ git clone https://github.com/smartmeio/platform-atmelsam.git -b 7.1.0-arancino atmelsam
 
 $ cd ${HOME}/.platformio/platforms/atmelsam
 
@@ -45,7 +45,7 @@ Per installare il core `arduino-like` della piattaforma **Arancino SAMD** bisogn
 nel campo `version` che attualmente ha scolpito il valore `1.3.0`:
 
 ```
-http://download.smartme.io/artifactory/framework-arduino-samd-arancino/1.3.0/framework-arduino-nrf52-arancino-1.3.0.tar.bz2
+https://download.smartme.io/artifactory/framework-arduino-samd-arancino/1.3.0/framework-arduino-samd-arancino-1.3.0.tar.bz2
 ```
 dato che usiamo come nostro host/repository artifactory all'indirizzo:
 
@@ -248,7 +248,7 @@ Per evitare i passi descritti sopra, viene fornito un template predefinito che e
 [env:arancinoMignon]
 board = arancinoMignon
 framework = arduino
-platform = https://github.com/smartmeio/platform-atmelsam.git#7.0.0-arancino
+platform = https://github.com/smartmeio/platform-atmelsam.git#7.1.0-arancino
 upload_protocol = arancino-ota-no-gui
 ; board_upload.port = localhost
 board_upload.port = 192.168.158.186
@@ -261,7 +261,7 @@ platform_packages =
 
 [env:arancino]
 board = arancino
-platform = https://github.com/smartmeio/platform-atmelsam.git#7.0.0-arancino
+platform = https://github.com/smartmeio/platform-atmelsam.git#7.1.0-arancino
 framework = arduino
 upload_protocol = arancino-ota
 ; board_upload.port = localhost
